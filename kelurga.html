@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  /* Menjadikan body sebagai kontainer relatif untuk watermark */
+  body {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  /* Gaya untuk watermark */
+  .watermark {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.8rem; /* Ukuran font kecil tapi tetap terbaca */
+    color: #888; /* Warna abu-abu agar tidak terlalu mencolok */
+    opacity: 0.7; /* Transparansi untuk efek watermark */
+    pointer-events: none; /* Mencegah interferensi dengan elemen lain */
+    z-index: 1000; /* Menampilkan watermark di atas elemen lain */
+  }
+
+  /* Penyesuaian ukuran font untuk layar yang lebih kecil */
+  @media (max-width: 600px) {
+    .watermark {
+      font-size: 0.7rem;
+    }
+  }
+  
+  
+</style>
+</head>
+<body>
+  <div class="watermark">Created By AlfarrasNaufal</div>
+  </body>
+</html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak 1447H | Premium Digital Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2f7f4;
+            --sage: #5a8d71;
+            --clay-white: #ffffff;
+            --text: #1a2e23;
+            --gold: #e6b94a;
+            --transition-smooth: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        /* --- INTRO PAGE (ENVELOPE - KONSISTEN) --- */
+        #intro-page {
+            position: fixed; inset: 0; background-color: var(--bg);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: var(--transition-smooth);
+        }
+        .envelope-container { position: relative; cursor: pointer; perspective: 1000px; text-align: center; animation: floatIntro 4s ease-in-out infinite; }
+        @keyframes floatIntro { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .envelope-clay { width: 240px; height: 160px; background: linear-gradient(135deg, var(--sage), #4a755d); border-radius: 24px; position: relative; box-shadow: 25px 25px 60px rgba(0,0,0,0.1), inset -10px -10px 30px rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; transition: var(--transition-smooth); }
+        .flap { position: absolute; top: 0; width: 0; height: 0; border-left: 120px solid transparent; border-right: 120px solid transparent; border-top: 90px solid rgba(255,255,255,0.15); border-radius: 24px; transition: var(--transition-smooth); transform-origin: top; z-index: 2; }
+        .envelope-container:hover .flap { transform: rotateX(160deg); }
+        .seal { width: 50px; height: 50px; background: var(--gold); border-radius: 50%; z-index: 3; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; border: 3px solid rgba(255,255,255,0.3); transition: 0.3s; }
+        .instruction { margin-top: 40px; font-weight: 800; color: var(--sage); letter-spacing: 2px; font-size: 0.85rem; text-transform: uppercase; animation: pulseText 2s infinite; }
+        @keyframes pulseText { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* --- MAIN PAGE --- */
+        #main-page {
+            display: flex; flex-direction: row; width: 100%; max-width: 1100px;
+            align-items: center; justify-content: space-between; gap: 60px;
+            opacity: 0; visibility: hidden; transform: scale(0.9); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-text { flex: 1; z-index: 10; }
+        .hero-text h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero-text p { font-size: clamp(1rem, 2vw, 1.1rem); opacity: 0.7; margin-bottom: 35px; line-height: 1.6; max-width: 450px; }
+        .btn-play { background: var(--text); color: white; border: none; padding: 18px 36px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .btn-play:hover { background: var(--sage); transform: scale(1.05); }
+
+        /* --- VISUAL AREA: PREMIUM 3D IMAGE (NEW) --- */
+        .visual-area {
+            flex: 1.0; display: flex; justify-content: center; align-items: center;
+            position: relative; min-height: 550px;
+        }
+
+        /* Container untuk Gambar agar Berayun Halus */
+        .character-image-wrapper {
+            width: 100%; max-width: 550px; height: auto;
+            position: relative;
+            animation: smoothSway 6s ease-in-out infinite;
+        }
+
+        /* Gaya Gambar Karakter Premium */
+        .character-image {
+            width: 100%; height: auto;
+            display: block;
+            filter: drop-shadow(0 25px 50px rgba(0,0,0,0.15)); /* Efek 3D Nyata */
+        }
+
+        @keyframes smoothSway {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(1deg) translateY(-10px); }
+            75% { transform: rotate(-1deg) translateY(10px); }
+        }
+
+        /* Ornamen Melayang (Konsisten) */
+.float-item {
+    position: absolute; /* Wajib ada */
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    z-index: 5;
+    animation: floatUpDown 4s ease-in-out infinite alternate;
+    
+    /* Tambahkan ini agar emoji tidak terlalu kaku saat gambar besar */
+    white-space: nowrap; 
+    pointer-events: none; /* Agar tidak mengganggu saat klik gambar */
+}
+
+        /* --- STATE TRANSISI --- */
+        .fade-out { opacity: 0; visibility: hidden; transform: scale(1.1); pointer-events: none; }
+        .fade-in { opacity: 1 !important; visibility: visible !important; transform: scale(1) !important; }
+
+        /* Mobile Responsive */
+        @media (max-width: 850px) {
+            #main-page { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-text p { margin: 0 auto 35px auto; }
+            .visual-area { order: -1; min-height: 400px; margin-bottom: 20px; width: 100%; }
+            .character-image-wrapper { max-width: 380px; }
+        }
+        /* Container untuk menggantung ketupat */
+.hanging-decor {
+    position: absolute; /* Menempel pada bagian atas hero/website */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Item ketupat dan talinya */
+.ketupat-swing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: swingKetupat 4s ease-in-out infinite alternate;
+}
+
+/* Tali ketupat - disesuaikan warna kayu/emas */
+.rope {
+    width: 2px;
+    background: #d4af37; /* Warna emas agar senada dengan ornamen */
+    box-shadow: 1px 0 3px rgba(0,0,0,0.1);
+}
+
+/* Bentuk Ketupat Claymorphism */
+/* Bentuk Ketupat dengan efek kedalaman */
+.ketupat-shape {
+    width: 65px; /* Sedikit lebih besar agar detail terlihat */
+    height: 65px;
+    margin-top: -3px;
+    /* Efek bayangan ganda agar terlihat empuk/timbul seperti tanah liat */
+    filter: drop-shadow(4px 10px 15px rgba(0,0,0,0.15)) drop-shadow(-2px -2px 5px rgba(255,255,255,0.8) inset);
+    transition: transform 0.3s ease;
+}
+
+/* Detail garis anyaman */
+.ketupat-line {
+    stroke: rgba(0,0,0,0.05);
+    stroke-width: 1.5;
+}
+
+/* Animasi Ayunan */
+@keyframes swingKetupat {
+    0% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+}
+
+/* Variasi kecepatan dan delay agar terlihat alami */
+.ketupat-swing:nth-child(2) { animation-duration: 3.5s; animation-delay: -0.5s; }
+.ketupat-swing:nth-child(3) { animation-duration: 4.5s; animation-delay: -1s; }
+.ketupat-swing:nth-child(4) { animation-duration: 3.8s; animation-delay: -1.5s; }
+
+/* Sembunyikan sebagian di layar kecil agar tidak berantakan */
+@media (max-width: 768px) {
+    .ketupat-swing:nth-child(odd) { display: none; }
+}
+    </style>
+</head>
+<body>
+ <div class="hanging-decor">
+    <div class="ketupat-swing">
+        <div class="rope" style="height: 120px;"></div>
+        <svg class="ketupat-shape" viewBox="0 0 100 100">
+            <path d="M50 5 L95 50 L50 95 L5 50 Z" fill="#b5eb8c" rx="8" />
+            <path d="M27.5 27.5 L72.5 72.5 M72.5 27.5 L27.5 72.5" stroke="#8ec468" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+            <path d="M50 5 L50 95 M5 50 L95 50" stroke="#8ec468" stroke-width="2" opacity="0.4"/>
+            <path d="M50 15 L85 50 L50 20 Z" fill="white" opacity="0.3"/>
+        </svg>
+    </div>
+
+    <div class="ketupat-swing">
+        <div class="rope" style="height: 180px;"></div>
+        <svg class="ketupat-shape" viewBox="0 0 100 100">
+            <path d="M50 5 L95 50 L50 95 L5 50 Z" fill="#5da92f" rx="8" />
+            <rect x="30" y="30" width="40" height="40" fill="none" stroke="#b5eb8c" stroke-width="6" transform="rotate(45 50 50)" opacity="0.5"/>
+            <path d="M50 5 V95 M5 50 H95" stroke="#3e751d" stroke-width="3" opacity="0.3"/>
+            <circle cx="50" cy="50" r="5" fill="#b5eb8c" opacity="0.8"/>
+        </svg>
+    </div>
+
+    <div class="ketupat-swing">
+        <div class="rope" style="height: 90px;"></div>
+        <svg class="ketupat-shape" viewBox="0 0 100 100">
+            <path d="M50 5 L95 50 L50 95 L5 50 Z" fill="#b5eb8c" rx="8" />
+            <path d="M35 15 L35 85 M65 15 L65 85 M15 35 L85 35 M15 65 L85 65" stroke="#5da92f" stroke-width="4" opacity="0.3"/>
+            <path d="M50 12 L88 50 L50 88 L12 50 Z" fill="none" stroke="white" stroke-width="2" opacity="0.4"/>
+        </svg>
+    </div>
+
+    <div class="ketupat-swing">
+        <div class="rope" style="height: 140px;"></div>
+        <svg class="ketupat-shape" viewBox="0 0 100 100">
+            <path d="M50 5 L95 50 L50 95 L5 50 Z" fill="#5da92f" rx="8" />
+            <path d="M25 25 L75 75 M75 25 L25 75" stroke="#b5eb8c" stroke-width="10" opacity="0.2"/>
+            <path d="M50 5 L95 50 L50 95 L5 50 Z" fill="none" stroke="#3e751d" stroke-width="4"/>
+        </svg>
+    </div>
+</div>
+</div>
+
+    <div id="intro-page">
+        <div class="envelope-container" onclick="openGreeting()">
+            <div class="flap"></div>
+            <div class="envelope-clay">
+                <div class="seal">🌙</div>
+            </div>
+            <p class="instruction">Buka Pesan Anda</p>
+        </div>
+    </div>
+
+    <div id="main-page">
+        <div class="hero-text">
+            <h1>تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br></h1>
+            <p>Selamat Hari Raya Idul Fitri 1447 H. Mohon maaf lahir dan batin.Wahyu Satyarini dan keluargaa</p>
+            
+            <button class="btn-play" onclick="toggleAudio()" id="btnAudio">
+                <span id="icon">▶</span> <span id="text">Gema Takbir</span>
+            </button>
+        </div>
+
+        <div class="visual-area">
+            <div class="character-image-wrapper">
+                
+                <img class="character-image" src="https://uploads.onecompiler.io/44g8hg2av/44g8qpu7y/Desain%20tanpa%20judul%20(3).png" alt="Ilustrasi Premium Sungkem 3D" onerror="this.onerror=null; this.src='https://via.placeholder.com/500x500?text=Karakter+PNG+Premium';">
+
+               <div class="float-item" style="top: 0; right: 10%; font-size: 1.5rem;">🌙</div>
+    <div class="float-item" style="bottom: 20%; left: 5%; animation-delay: 0.8s; font-size: 1.2rem;">✨</div>
+    <div class="float-item" style="top: 40%; left: -5%; animation-delay: 1.5s; font-size: 1rem;">🍃</div>
+</div>
+        </div>
+    </div>
+
+    <audio id="takbirAudio" loop preload="auto">
+        <source src="https://github.com/Naufal143919/takbirsong/raw/refs/heads/main/takbir.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('takbirAudio');
+        const btnText = document.getElementById('text');
+        const btnIcon = document.getElementById('icon');
+        const btnMain = document.getElementById('btnAudio');
+
+        function openGreeting() {
+            const intro = document.getElementById('intro-page');
+            const main = document.getElementById('main-page');
+            
+            // Mencoba Autoplay saat klik amplop (kebijakan browser)
+            audio.play().catch(error => {
+                console.log("Autoplay dicegah browser, butuh klik manual.");
+            });
+
+            // Transisi Halaman
+            intro.classList.add('fade-out');
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.classList.add('fade-in');
+                
+                // Jika audio berhasil putar, update tombol
+                if (!audio.paused) {
+                    btnText.innerText = "Hentikan";
+                    btnIcon.innerText = "⏸";
+                    btnMain.style.background = "#d4af37";
+                }
+            }, 800);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                btnText.innerText = "Hentikan";
+                btnIcon.innerText = "⏸";
+                btnMain.style.background = "#d4af37";
+            } else {
+                audio.pause();
+                btnText.innerText = "Gema Takbir";
+                btnIcon.innerText = "▶";
+                btnMain.style.background = "#1a2e23";
+            }
+        }
+    </script>
+</body>
+</html>
